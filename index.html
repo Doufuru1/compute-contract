@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>HashPact - 算力契约</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vant@4/lib/index.css" />
     <style>
         * {
             margin: 0;
@@ -31,6 +30,7 @@
             --gradient-green: linear-gradient(135deg, #10b981, #059669);
             --gradient-blue: linear-gradient(135deg, #3b82f6, #2563eb);
             --gradient-orange: linear-gradient(135deg, #f59e0b, #d97706);
+            --gradient-purple: linear-gradient(135deg, #8b5cf6, #7c3aed);
         }
 
         body {
@@ -61,7 +61,7 @@
         /* ===== 首页 ===== */
         .home-header {
             background: linear-gradient(135deg, #0f1128, #1a1d3a);
-            padding: 20px 16px;
+            padding: 20px 16px 30px;
             border-radius: 0 0 24px 24px;
             position: relative;
             overflow: hidden;
@@ -74,7 +74,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.5), rgba(0, 85, 255, 0.22319) 38.72%, rgba(0, 85, 255, 0.0001) 100%);
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(16, 185, 129, 0.3), rgba(0, 85, 255, 0.1) 38.72%, rgba(0, 85, 255, 0.0001) 100%);
             pointer-events: none;
         }
 
@@ -82,7 +82,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             position: relative;
             z-index: 1;
         }
@@ -91,19 +91,19 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 20px;
+            font-size: 22px;
             font-weight: bold;
         }
 
         .logo-icon {
-            width: 36px;
-            height: 36px;
+            width: 40px;
+            height: 40px;
             background: var(--gradient-green);
-            border-radius: 10px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            font-size: 22px;
         }
 
         .wallet-btn {
@@ -117,63 +117,36 @@
             backdrop-filter: blur(10px);
         }
 
-        .asset-overview {
+        .home-title {
             text-align: center;
-            color: white;
             position: relative;
             z-index: 1;
         }
 
-        .asset-label {
-            font-size: 14px;
-            opacity: 0.8;
-            margin-bottom: 8px;
-        }
-
-        .asset-value {
-            font-size: 36px;
+        .home-title h1 {
+            font-size: 28px;
             font-weight: bold;
-            margin-bottom: 20px;
+            margin-bottom: 8px;
             background: linear-gradient(90deg, #fff, #89a2f1);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
-        .asset-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
+        .home-title p {
+            font-size: 14px;
+            color: var(--text-secondary);
         }
 
-        .asset-item {
-            background: rgba(255,255,255,0.05);
-            border-radius: 12px;
-            padding: 12px;
-            text-align: center;
-            backdrop-filter: blur(10px);
-        }
-
-        .asset-item-label {
-            font-size: 11px;
-            opacity: 0.7;
-            margin-bottom: 4px;
-        }
-
-        .asset-item-value {
-            font-size: 16px;
-            font-weight: 600;
-        }
-
-        /* 快捷入口 */
-        .quick-access {
+        /* 核心模块 */
+        .core-modules {
             padding: 20px 16px;
         }
 
         .section-title {
-            font-size: 18px;
+            font-size: 20px;
             font-weight: 600;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -182,170 +155,187 @@
         .section-title::before {
             content: '';
             width: 4px;
-            height: 20px;
+            height: 24px;
             background: var(--primary);
             border-radius: 2px;
         }
 
-        .quick-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-        }
-
-        .quick-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-
-        .quick-item:active {
-            transform: scale(0.95);
-        }
-
-        .quick-icon {
-            width: 56px;
-            height: 56px;
+        .module-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
             border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .module-card:active {
+            transform: scale(0.98);
+        }
+
+        .module-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.15), transparent 38.72%);
+            pointer-events: none;
+        }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .module-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 24px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            transition: all 0.3s;
         }
 
-        .quick-icon.green { 
+        .module-icon.green { 
             background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(5,150,105,0.2));
-            border-color: rgba(16,185,129,0.3);
+            border: 1px solid rgba(16,185,129,0.3);
         }
-        .quick-icon.blue { 
+        .module-icon.blue { 
             background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(37,99,235,0.2));
-            border-color: rgba(59,130,246,0.3);
+            border: 1px solid rgba(59,130,246,0.3);
         }
-        .quick-icon.orange { 
+        .module-icon.orange { 
             background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(217,119,6,0.2));
-            border-color: rgba(245,158,11,0.3);
+            border: 1px solid rgba(245,158,11,0.3);
         }
-        .quick-icon.purple { 
+        .module-icon.purple { 
             background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(124,58,237,0.2));
-            border-color: rgba(139,92,246,0.3);
+            border: 1px solid rgba(139,92,246,0.3);
+        }
+        .module-icon.red { 
+            background: linear-gradient(135deg, rgba(239,68,68,0.2), rgba(220,38,38,0.2));
+            border: 1px solid rgba(239,68,68,0.3);
+        }
+        .module-icon.cyan { 
+            background: linear-gradient(135deg, rgba(6,182,212,0.2), rgba(8,145,178,0.2));
+            border: 1px solid rgba(6,182,212,0.3);
         }
 
-        .quick-label {
-            font-size: 12px;
-            color: var(--text-secondary);
-        }
-
-        /* 平台数据 */
-        .platform-stats {
-            padding: 0 16px 20px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-
-        .stat-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 16px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .stat-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.3), transparent 38.72%);
-            pointer-events: none;
-        }
-
-        .stat-card-label {
-            font-size: 12px;
-            color: var(--text-secondary);
-            margin-bottom: 8px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .stat-card-value {
-            font-size: 20px;
-            font-weight: bold;
-            color: var(--primary);
-            position: relative;
-            z-index: 1;
-        }
-
-        /* 公告 */
-        .announcement {
-            padding: 0 16px 20px;
-        }
-
-        .announcement-list {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .announcement-list::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.2), transparent 38.72%);
-            pointer-events: none;
-        }
-
-        .announcement-item {
-            padding: 14px 16px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            cursor: pointer;
-            position: relative;
-            z-index: 1;
-        }
-
-        .announcement-item:last-child {
-            border-bottom: none;
-        }
-
-        .announcement-tag {
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 500;
-            white-space: nowrap;
-        }
-
-        .tag-reward { background: rgba(16,185,129,0.15); color: var(--primary); }
-        .tag-node { background: rgba(59,130,246,0.15); color: var(--secondary); }
-        .tag-event { background: rgba(245,158,11,0.15); color: var(--accent-orange); }
-        .tag-system { background: rgba(139,92,246,0.15); color: var(--accent-purple); }
-
-        .announcement-text {
+        .module-title {
             flex: 1;
+        }
+
+        .module-title h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .module-title span {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .module-content {
             font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .module-stats {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .module-stat {
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            padding: 10px 14px;
+            flex: 1;
+        }
+
+        .module-stat-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .module-stat-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* 增长闭环 */
+        .growth-loop {
+            padding: 0 16px 20px;
+        }
+
+        .loop-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            position: relative;
             overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+        }
+
+        .loop-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(16, 185, 129, 0.15), transparent 38.72%);
+            pointer-events: none;
+        }
+
+        .loop-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .loop-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .loop-item {
+            background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(5,150,105,0.1));
+            border: 1px solid rgba(16,185,129,0.3);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 13px;
+            color: var(--primary);
+        }
+
+        .loop-arrow {
+            color: var(--primary);
+            font-size: 18px;
         }
 
         /* ===== 节点页面 ===== */
@@ -366,7 +356,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.5), rgba(0, 85, 255, 0.22319) 38.72%, rgba(0, 85, 255, 0.0001) 100%);
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(16, 185, 129, 0.3), rgba(0, 85, 255, 0.1) 38.72%, rgba(0, 85, 255, 0.0001) 100%);
             pointer-events: none;
         }
 
@@ -867,7 +857,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.5), rgba(0, 85, 255, 0.22319) 38.72%, rgba(0, 85, 255, 0.0001) 100%);
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(16, 185, 129, 0.3), rgba(0, 85, 255, 0.1) 38.72%, rgba(0, 85, 255, 0.0001) 100%);
             pointer-events: none;
         }
 
@@ -1104,7 +1094,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.5), rgba(0, 85, 255, 0.22319) 38.72%, rgba(0, 85, 255, 0.0001) 100%);
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(16, 185, 129, 0.3), rgba(0, 85, 255, 0.1) 38.72%, rgba(0, 85, 255, 0.0001) 100%);
             pointer-events: none;
         }
 
@@ -1334,27 +1324,6 @@
                 border-right: 1px solid var(--border);
             }
         }
-
-        /* Vant 样式覆盖 */
-        .van-button--primary {
-            background: var(--gradient-green) !important;
-            border: none !important;
-            border-radius: 24px !important;
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4) !important;
-        }
-
-        .van-dialog {
-            background: var(--bg-card) !important;
-            border: 1px solid var(--border) !important;
-        }
-
-        .van-dialog__header {
-            color: var(--text-primary) !important;
-        }
-
-        .van-dialog__message {
-            color: var(--text-secondary) !important;
-        }
     </style>
 </head>
 <body>
@@ -1368,88 +1337,147 @@
                 </div>
                 <button class="wallet-btn">0x7a3f...8d2e</button>
             </div>
-            <div class="asset-overview">
-                <div class="asset-label">总资产 (USDT)</div>
-                <div class="asset-value">$12,580.50</div>
-                <div class="asset-grid">
-                    <div class="asset-item">
-                        <div class="asset-item-label">可用</div>
-                        <div class="asset-item-value">$3,250</div>
+            <div class="home-title">
+                <h1>HashPact｜算力契约</h1>
+                <p>算力平权，真实收益，链上透明，USDT 结算</p>
+            </div>
+        </div>
+
+        <div class="core-modules">
+            <div class="section-title">核心模块</div>
+            
+            <!-- Hash Index -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon green">📊</div>
+                    <div class="module-title">
+                        <h3>Hash Index</h3>
+                        <span>算力指数</span>
                     </div>
-                    <div class="asset-item">
-                        <div class="asset-item-label">累计收益</div>
-                        <div class="asset-item-value">$2,180</div>
+                </div>
+                <div class="module-content">
+                    真实矿机驱动，构建收益承载基础。通过真实算力资产，为用户提供稳定的收益来源。
+                </div>
+            </div>
+
+            <!-- Node Pact -->
+            <div class="module-card" onclick="showPage('page-node')">
+                <div class="module-header">
+                    <div class="module-icon blue">🎯</div>
+                    <div class="module-title">
+                        <h3>Node Pact</h3>
+                        <span>节点契约</span>
                     </div>
-                    <div class="asset-item">
-                        <div class="asset-item-label">今日收益</div>
-                        <div class="asset-item-value">$45.80</div>
+                </div>
+                <div class="module-content">
+                    500 USDT 有效节点，3000 USDT 超级节点。享受节点收益权重和团队权益奖励。
+                </div>
+                <div class="module-stats">
+                    <div class="module-stat">
+                        <div class="module-stat-label">有效节点</div>
+                        <div class="module-stat-value">500 USDT</div>
                     </div>
+                    <div class="module-stat">
+                        <div class="module-stat-label">超级节点</div>
+                        <div class="module-stat-value">3000 USDT</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yield Engine -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon orange">⚙️</div>
+                    <div class="module-title">
+                        <h3>Yield Engine</h3>
+                        <span>收益引擎</span>
+                    </div>
+                </div>
+                <div class="module-content">
+                    每日参考收益 0.3%-1%，USDT 结算。所有收益均为 USDT，每 7 天可领取一次。
+                </div>
+                <div class="module-stats">
+                    <div class="module-stat">
+                        <div class="module-stat-label">日收益率</div>
+                        <div class="module-stat-value">0.3% - 1%</div>
+                    </div>
+                    <div class="module-stat">
+                        <div class="module-stat-label">结算方式</div>
+                        <div class="module-stat-value">USDT</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Finance Pact -->
+            <div class="module-card" onclick="showPage('page-finance')">
+                <div class="module-header">
+                    <div class="module-icon purple">💰</div>
+                    <div class="module-title">
+                        <h3>Finance Pact</h3>
+                        <span>理财契约</span>
+                    </div>
+                </div>
+                <div class="module-content">
+                    USDT 定期质押理财，安全稳健，收益可观。多种周期选择，满足不同投资需求。
+                </div>
+                <div class="module-stats">
+                    <div class="module-stat">
+                        <div class="module-stat-label">90天</div>
+                        <div class="module-stat-value">8%</div>
+                    </div>
+                    <div class="module-stat">
+                        <div class="module-stat-label">180天</div>
+                        <div class="module-stat-value">10%</div>
+                    </div>
+                    <div class="module-stat">
+                        <div class="module-stat-label">360天</div>
+                        <div class="module-stat-value">12%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax Flywheel -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon red">🔄</div>
+                    <div class="module-title">
+                        <h3>Tax Flywheel</h3>
+                        <span>税收飞轮</span>
+                    </div>
+                </div>
+                <div class="module-content">
+                    买卖税持续反哺节点收益池。交易税收用于流动性建设、生态运营和回购销毁。
+                </div>
+            </div>
+
+            <!-- Treasury Pool -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon cyan">🏦</div>
+                    <div class="module-title">
+                        <h3>Treasury Pool</h3>
+                        <span>生态金库</span>
+                    </div>
+                </div>
+                <div class="module-content">
+                    支撑算力扩容、流动性建设与长期运营。确保平台可持续发展和用户长期收益。
                 </div>
             </div>
         </div>
 
-        <div class="quick-access">
-            <div class="section-title">快捷入口</div>
-            <div class="quick-grid">
-                <div class="quick-item" onclick="showPage('page-node')">
-                    <div class="quick-icon green">🎯</div>
-                    <div class="quick-label">激活节点</div>
-                </div>
-                <div class="quick-item" onclick="showPage('page-finance')">
-                    <div class="quick-icon blue">💰</div>
-                    <div class="quick-label">USDT理财</div>
-                </div>
-                <div class="quick-item" onclick="showPage('page-trade')">
-                    <div class="quick-icon orange">📈</div>
-                    <div class="quick-label">交易代币</div>
-                </div>
-                <div class="quick-item">
-                    <div class="quick-icon purple">👥</div>
-                    <div class="quick-label">邀请好友</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="platform-stats">
-            <div class="section-title">平台数据</div>
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-card-label">节点总数</div>
-                    <div class="stat-card-value">3,672</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-card-label">全网质押</div>
-                    <div class="stat-card-value">$2.4M</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-card-label">累计分红</div>
-                    <div class="stat-card-value">$580K</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-card-label">今日分红</div>
-                    <div class="stat-card-value">$12.5K</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="announcement">
-            <div class="section-title">公告</div>
-            <div class="announcement-list">
-                <div class="announcement-item">
-                    <span class="announcement-tag tag-reward">收益</span>
-                    <span class="announcement-text">今日收益已发放，请查收</span>
-                </div>
-                <div class="announcement-item">
-                    <span class="announcement-tag tag-node">节点</span>
-                    <span class="announcement-text">超级节点名额开放100个</span>
-                </div>
-                <div class="announcement-item">
-                    <span class="announcement-tag tag-event">活动</span>
-                    <span class="announcement-text">邀请好友得双倍奖励</span>
-                </div>
-                <div class="announcement-item">
-                    <span class="announcement-tag tag-system">系统</span>
-                    <span class="announcement-text">系统维护通知：今晚02:00-04:00</span>
+        <!-- Growth Loop -->
+        <div class="growth-loop">
+            <div class="section-title">增长闭环</div>
+            <div class="loop-container">
+                <div class="loop-title">Growth Loop｜增长闭环</div>
+                <div class="loop-flow">
+                    <div class="loop-item">节点增长</div>
+                    <div class="loop-arrow">→</div>
+                    <div class="loop-item">算力扩张</div>
+                    <div class="loop-arrow">→</div>
+                    <div class="loop-item">收益增强</div>
+                    <div class="loop-arrow">→</div>
+                    <div class="loop-item">生态增长</div>
                 </div>
             </div>
         </div>
@@ -1605,7 +1633,7 @@
     <!-- ===== 理财页面 ===== -->
     <div class="page" id="page-finance">
         <div class="finance-header">
-            <div class="finance-title">USDT 理财</div>
+            <div class="finance-title">Finance Pact｜理财契约</div>
             <div class="finance-subtitle">安全稳健，收益可观</div>
         </div>
 
@@ -1863,7 +1891,6 @@
         </div>
     </nav>
 
-    <script src="https://cdn.jsdelivr.net/npm/vant@4/lib/vant.min.js"></script>
     <script>
         function showPage(pageId) {
             // 隐藏所有页面
@@ -1906,12 +1933,6 @@
                 }
             });
         });
-
-        // Vant 组件初始化
-        if (typeof vant !== 'undefined') {
-            // 可以使用 vant 的组件
-            console.log('Vant loaded');
-        }
     </script>
 </body>
 </html>
