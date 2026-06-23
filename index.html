@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>算力契约 - 去中心化算力交易平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #10b981;
+            --primary-green-dark: #059669;
+            --primary-green-light: #34d399;
+            --secondary-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-wallet {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary-green);
+        }
+
+        .btn-blue {
+            background: linear-gradient(135deg, var(--secondary-blue), #2563eb);
+            color: white;
+        }
+
+        .btn-blue:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, var(--accent-purple), #7c3aed);
+            color: white;
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, var(--accent-orange), #d97706);
+            color: white;
+        }
+
+        .btn-orange:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-red {
+            background: linear-gradient(135deg, var(--accent-red), #dc2626);
+            color: white;
+        }
+
+        .btn-red:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-outline-green {
+            background: transparent;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+        }
+
+        .btn-outline-green:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem;
+        }
+
+        /* Hero区域 */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+            border-radius: 16px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* 统计卡片 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-green);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.15);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+
+        .stat-change {
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .stat-change.positive {
+            color: var(--primary-green);
+        }
+
+        .stat-change.negative {
+            color: var(--accent-red);
+        }
+
+        /* 算力市场 */
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--primary-green);
+            border-radius: 2px;
+        }
+
+        /* 算力卡片 */
+        .compute-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .compute-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .compute-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-green);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.15);
+        }
+
+        .compute-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .compute-type {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .compute-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .compute-icon.gpu {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--primary-green);
+        }
+
+        .compute-icon.cpu {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--secondary-blue);
+        }
+
+        .compute-icon.storage {
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--accent-purple);
+        }
+
+        .compute-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .compute-status.active {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--primary-green);
+        }
+
+        .compute-status.busy {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--accent-orange);
+        }
+
+        .compute-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .spec-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.75rem;
+            border-radius: 8px;
+        }
+
+        .spec-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .spec-value {
+            font-weight: 600;
+        }
+
+        .compute-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .price-value {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+
+        .price-unit {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* 操作按钮组 */
+        .action-buttons {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .action-buttons .btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* 表格样式 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table th {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .tag-green {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--primary-green);
+        }
+
+        .tag-blue {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--secondary-blue);
+        }
+
+        .tag-purple {
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--accent-purple);
+        }
+
+        .tag-orange {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--accent-orange);
+        }
+
+        /* 页脚 */
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            margin-top: 3rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .compute-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .compute-specs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 动画 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* 连接状态指示器 */
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">⚡</div>
+            <span>算力契约</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#market">算力市场</a></li>
+            <li><a href="#contracts">我的契约</a></li>
+            <li><a href="#rewards">收益</a></li>
+            <li><a href="#docs">文档</a></li>
+        </ul>
+        <div class="nav-wallet">
+            <div class="connection-status">
+                <div class="status-dot"></div>
+                <span>已连接</span>
+            </div>
+            <button class="btn btn-outline-green btn-sm">0x7a3f...8d2e</button>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        <!-- Hero区域 -->
+        <section class="hero animate-in">
+            <h1>去中心化算力交易平台</h1>
+            <p>安全、透明、高效的算力租赁与交易服务。通过智能合约保障双方权益，让算力流动起来。</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-lg">浏览算力市场</button>
+                <button class="btn btn-blue btn-lg">发布算力</button>
+                <button class="btn btn-outline-green btn-lg">了解详情</button>
+            </div>
+        </section>
+
+        <!-- 统计数据 -->
+        <section class="stats-grid">
+            <div class="stat-card animate-in">
+                <div class="stat-label">总算力供应</div>
+                <div class="stat-value">12.5 PFLOPS</div>
+                <div class="stat-change positive">↑ 23.5% 较上月</div>
+            </div>
+            <div class="stat-card animate-in">
+                <div class="stat-label">活跃契约</div>
+                <div class="stat-value">1,248</div>
+                <div class="stat-change positive">↑ 156 本周新增</div>
+            </div>
+            <div class="stat-card animate-in">
+                <div class="stat-label">平台总收益</div>
+                <div class="stat-value">$2.4M</div>
+                <div class="stat-change positive">↑ 18.2% 较上月</div>
+            </div>
+            <div class="stat-card animate-in">
+                <div class="stat-label">在线节点</div>
+                <div class="stat-value">3,672</div>
+                <div class="stat-change positive">↑ 89 今日新增</div>
+            </div>
+        </section>
+
+        <!-- 算力市场 -->
+        <section class="section" id="market">
+            <div class="section-header">
+                <h2 class="section-title">算力市场</h2>
+                <div>
+                    <button class="btn btn-secondary btn-sm">筛选</button>
+                    <button class="btn btn-primary btn-sm">刷新</button>
+                </div>
+            </div>
+
+            <div class="compute-grid">
+                <!-- GPU算力卡片 -->
+                <div class="compute-card animate-in">
+                    <div class="compute-header">
+                        <div class="compute-type">
+                            <div class="compute-icon gpu">🎮</div>
+                            <div>
+                                <div style="font-weight: 600;">NVIDIA A100</div>
+                                <div style="font-size: 0.85rem; color: var(--text-secondary);">GPU算力</div>
+                            </div>
+                        </div>
+                        <span class="compute-status active">可用</span>
+                    </div>
+                    <div class="compute-specs">
+                        <div class="spec-item">
+                            <div class="spec-label">显存</div>
+                            <div class="spec-value">80 GB</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">CUDA核心</div>
+                            <div class="spec-value">6,912</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">算力</div>
+                            <div class="spec-value">19.5 TFLOPS</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">位置</div>
+                            <div class="spec-value">新加坡</div>
+                        </div>
+                    </div>
+                    <div class="compute-price">
+                        <div>
+                            <span class="price-value">$2.5</span>
+                            <span class="price-unit">/小时</span>
+                        </div>
+                        <span class="tag tag-green">AI训练</span>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary">立即租用</button>
+                        <button class="btn btn-secondary">查看详情</button>
+                    </div>
+                </div>
+
+                <!-- CPU算力卡片 -->
+                <div class="compute-card animate-in">
+                    <div class="compute-header">
+                        <div class="compute-type">
+                            <div class="compute-icon cpu">💻</div>
+                            <div>
+                                <div style="font-weight: 600;">AMD EPYC 9654</div>
+                                <div style="font-size: 0.85rem; color: var(--text-secondary);">CPU算力</div>
+                            </div>
+                        </div>
+                        <span class="compute-status active">可用</span>
+                    </div>
+                    <div class="compute-specs">
+                        <div class="spec-item">
+                            <div class="spec-label">核心数</div>
+                            <div class="spec-value">96核</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">线程数</div>
+                            <div class="spec-value">192</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">主频</div>
+                            <div class="spec-value">2.4 GHz</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">位置</div>
+                            <div class="spec-value">法兰克福</div>
+                        </div>
+                    </div>
+                    <div class="compute-price">
+                        <div>
+                            <span class="price-value">$1.8</span>
+                            <span class="price-unit">/小时</span>
+                        </div>
+                        <span class="tag tag-blue">科学计算</span>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-blue">立即租用</button>
+                        <button class="btn btn-secondary">查看详情</button>
+                    </div>
+                </div>
+
+                <!-- 存储算力卡片 -->
+                <div class="compute-card animate-in">
+                    <div class="compute-header">
+                        <div class="compute-type">
+                            <div class="compute-icon storage">💾</div>
+                            <div>
+                                <div style="font-weight: 600;">分布式存储</div>
+                                <div style="font-size: 0.85rem; color: var(--text-secondary);">存储算力</div>
+                            </div>
+                        </div>
+                        <span class="compute-status busy">繁忙</span>
+                    </div>
+                    <div class="compute-specs">
+                        <div class="spec-item">
+                            <div class="spec-label">总容量</div>
+                            <div class="spec-value">10 PB</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">可用容量</div>
+                            <div class="spec-value">3.2 PB</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">IOPS</div>
+                            <div class="spec-value">500K</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">位置</div>
+                            <div class="spec-value">东京</div>
+                        </div>
+                    </div>
+                    <div class="compute-price">
+                        <div>
+                            <span class="price-value">$0.05</span>
+                            <span class="price-unit">/GB/月</span>
+                        </div>
+                        <span class="tag tag-purple">数据存储</span>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-purple">立即租用</button>
+                        <button class="btn btn-secondary">查看详情</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 我的契约 -->
+        <section class="section" id="contracts">
+            <div class="section-header">
+                <h2 class="section-title">我的契约</h2>
+                <button class="btn btn-primary btn-sm">+ 新建契约</button>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>契约ID</th>
+                        <th>类型</th>
+                        <th>算力</th>
+                        <th>状态</th>
+                        <th>开始时间</th>
+                        <th>剩余时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#CON-2024-001</td>
+                        <td><span class="tag tag-green">GPU租赁</span></td>
+                        <td>NVIDIA A100 x2</td>
+                        <td><span style="color: var(--primary-green);">● 运行中</span></td>
+                        <td>2024-01-15</td>
+                        <td>23天 14小时</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary">管理</button>
+                            <button class="btn btn-sm btn-red">终止</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#CON-2024-002</td>
+                        <td><span class="tag tag-blue">CPU租赁</span></td>
+                        <td>AMD EPYC x4</td>
+                        <td><span style="color: var(--accent-orange);">● 待启动</span></td>
+                        <td>2024-01-20</td>
+                        <td>30天 0小时</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary">启动</button>
+                            <button class="btn btn-sm btn-red">取消</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#CON-2024-003</td>
+                        <td><span class="tag tag-purple">存储租赁</span></td>
+                        <td>分布式存储 5TB</td>
+                        <td><span style="color: var(--text-secondary);">● 已到期</span></td>
+                        <td>2023-12-01</td>
+                        <td>已结束</td>
+                        <td>
+                            <button class="btn btn-sm btn-secondary">查看</button>
+                            <button class="btn btn-sm btn-orange">续费</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 操作按钮展示 -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">操作按钮</h2>
+            </div>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; padding: 1.5rem; background: var(--bg-card); border-radius: 12px;">
+                <button class="btn btn-primary">主要操作</button>
+                <button class="btn btn-secondary">次要操作</button>
+                <button class="btn btn-blue">蓝色按钮</button>
+                <button class="btn btn-purple">紫色按钮</button>
+                <button class="btn btn-orange">橙色按钮</button>
+                <button class="btn btn-red">红色按钮</button>
+                <button class="btn btn-outline-green">边框按钮</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>算力契约 © 2024 - 去中心化算力交易平台</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">通过智能合约保障您的权益</p>
+    </footer>
+
+    <script>
+        // 简单的交互效果
+        document.querySelectorAll('.compute-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // 按钮点击效果
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // 创建涟漪效果
+                const ripple = document.createElement('span');
+                ripple.style.cssText = `
+                    position: absolute;
+                    background: rgba(255,255,255,0.3);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    pointer-events: none;
+                `;
+                
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = e.clientX - rect.left - size/2 + 'px';
+                ripple.style.top = e.clientY - rect.top - size/2 + 'px';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // 添加涟漪动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
