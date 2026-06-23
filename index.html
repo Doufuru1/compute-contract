@@ -2,147 +2,467 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>算力契约 - 去中心化算力交易平台</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HashPact - 算力契约</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         :root {
-            --primary-green: #10b981;
-            --primary-green-dark: #059669;
-            --primary-green-light: #34d399;
-            --secondary-blue: #3b82f6;
-            --accent-purple: #8b5cf6;
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-light: #34d399;
+            --secondary: #3b82f6;
             --accent-orange: #f59e0b;
             --accent-red: #ef4444;
-            --bg-dark: #0f172a;
-            --bg-card: #1e293b;
-            --bg-card-hover: #334155;
-            --text-primary: #f1f5f9;
-            --text-secondary: #94a3b8;
-            --border-color: #334155;
+            --accent-purple: #8b5cf6;
+            --bg: #0a0f1c;
+            --bg-card: #111827;
+            --bg-card-hover: #1f2937;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --border: #1f2937;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: var(--bg-dark);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
             color: var(--text-primary);
-            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        /* 导航栏 */
-        .navbar {
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            padding: 1rem 2rem;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
+        /* 页面容器 */
+        .page {
+            display: none;
+            padding-bottom: 80px;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== 首页 ===== */
+        .home-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            padding: 20px 16px;
+            border-radius: 0 0 24px 24px;
+        }
+
+        .home-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 20px;
         }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-green);
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: bold;
         }
 
         .logo-icon {
-            width: 32px;
-            height: 32px;
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
-            border-radius: 8px;
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 20px;
         }
 
-        .nav-links {
+        .wallet-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .asset-overview {
+            text-align: center;
+            color: white;
+        }
+
+        .asset-label {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        .asset-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .asset-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .asset-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .asset-item-label {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+
+        .asset-item-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* 快捷入口 */
+        .quick-access {
+            padding: 20px 16px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
             display: flex;
-            gap: 2rem;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .quick-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .quick-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .quick-item:active .quick-icon {
+            transform: scale(0.95);
+        }
+
+        .quick-icon.green { background: rgba(16,185,129,0.15); }
+        .quick-icon.blue { background: rgba(59,130,246,0.15); }
+        .quick-icon.orange { background: rgba(245,158,11,0.15); }
+        .quick-icon.purple { background: rgba(139,92,246,0.15); }
+
+        .quick-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* 平台数据 */
+        .platform-stats {
+            padding: 0 16px 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .stat-card-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .stat-card-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* 公告 */
+        .announcement {
+            padding: 0 16px 20px;
+        }
+
+        .announcement-list {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .announcement-item {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .announcement-item:last-child {
+            border-bottom: none;
+        }
+
+        .announcement-tag {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .tag-reward { background: rgba(16,185,129,0.15); color: var(--primary); }
+        .tag-node { background: rgba(59,130,246,0.15); color: var(--secondary); }
+        .tag-event { background: rgba(245,158,11,0.15); color: var(--accent-orange); }
+        .tag-system { background: rgba(156,163,175,0.15); color: var(--text-secondary); }
+
+        .announcement-text {
+            flex: 1;
+            font-size: 14px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* ===== 节点页面 ===== */
+        .node-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            padding: 20px 16px;
+            border-radius: 0 0 24px 24px;
+            text-align: center;
+            color: white;
+        }
+
+        .node-level {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .node-amount {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .node-label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .node-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .node-stat-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .node-stat-label {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+
+        .node-stat-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* 节点等级卡片 */
+        .node-levels {
+            padding: 20px 16px;
+        }
+
+        .level-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .level-card.active {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(16,185,129,0.1), var(--bg-card));
+        }
+
+        .level-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 0 0 0 12px;
+            font-size: 12px;
+        }
+
+        .level-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .level-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .level-benefits {
             list-style: none;
         }
 
-        .nav-links a {
+        .level-benefits li {
+            font-size: 13px;
             color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-green);
-        }
-
-        .nav-wallet {
+            padding: 4px 0;
             display: flex;
-            gap: 1rem;
             align-items: center;
+            gap: 6px;
         }
 
-        /* 按钮样式 */
+        .level-benefits li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* 收益说明 */
+        .reward-info {
+            padding: 0 16px 20px;
+        }
+
+        .reward-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .reward-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .reward-list {
+            list-style: none;
+        }
+
+        .reward-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .reward-list li:last-child {
+            border-bottom: none;
+        }
+
+        .reward-value {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* 按钮 */
+        .btn-group {
+            padding: 0 16px 20px;
+            display: flex;
+            gap: 12px;
+        }
+
         .btn {
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
+            flex: 1;
+            padding: 14px;
+            border-radius: 12px;
             border: none;
+            font-size: 15px;
+            font-weight: 600;
             cursor: pointer;
-            font-size: 0.95rem;
-            font-weight: 500;
             transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
+            text-align: center;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
         }
 
         .btn-secondary {
-            background: var(--bg-card);
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
-        }
-
-        .btn-secondary:hover {
             background: var(--bg-card-hover);
-            border-color: var(--primary-green);
-        }
-
-        .btn-blue {
-            background: linear-gradient(135deg, var(--secondary-blue), #2563eb);
-            color: white;
-        }
-
-        .btn-blue:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
-        }
-
-        .btn-purple {
-            background: linear-gradient(135deg, var(--accent-purple), #7c3aed);
-            color: white;
-        }
-
-        .btn-purple:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
         }
 
         .btn-orange {
@@ -150,758 +470,1114 @@
             color: white;
         }
 
-        .btn-orange:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
-        }
-
-        .btn-red {
-            background: linear-gradient(135deg, var(--accent-red), #dc2626);
+        .btn-blue {
+            background: linear-gradient(135deg, var(--secondary), #2563eb);
             color: white;
         }
 
-        .btn-red:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
-        }
-
-        .btn-outline-green {
-            background: transparent;
-            color: var(--primary-green);
-            border: 2px solid var(--primary-green);
-        }
-
-        .btn-outline-green:hover {
-            background: var(--primary-green);
-            color: white;
-        }
-
-        .btn-sm {
-            padding: 0.5rem 1rem;
-            font-size: 0.85rem;
-        }
-
-        .btn-lg {
-            padding: 1rem 2rem;
-            font-size: 1.1rem;
-        }
-
-        /* 主内容区 */
-        .main-content {
-            margin-top: 80px;
-            padding: 2rem;
-        }
-
-        /* Hero区域 */
-        .hero {
-            text-align: center;
-            padding: 4rem 2rem;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
-            border-radius: 16px;
-            margin-bottom: 3rem;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, var(--primary-green), var(--secondary-blue));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto 2rem;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        /* 统计卡片 */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-        }
-
-        .stat-card {
+        /* ===== 交易页面 ===== */
+        .trade-header {
             background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.5rem;
-            transition: all 0.3s;
+            padding: 20px 16px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .stat-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary-green);
-            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.15);
+        .token-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .stat-label {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-value {
-            font-size: 2rem;
+        .token-name {
+            font-size: 24px;
             font-weight: bold;
-            color: var(--primary-green);
         }
 
-        .stat-change {
-            font-size: 0.85rem;
-            margin-top: 0.5rem;
+        .token-price {
+            text-align: right;
         }
 
-        .stat-change.positive {
-            color: var(--primary-green);
+        .price-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
         }
 
-        .stat-change.negative {
+        .price-change {
+            font-size: 14px;
+            color: var(--primary);
+        }
+
+        .price-change.negative {
             color: var(--accent-red);
         }
 
-        /* 算力市场 */
-        .section {
-            margin-bottom: 3rem;
+        /* K线图占位 */
+        .chart-container {
+            padding: 20px 16px;
+            height: 250px;
         }
 
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .section-title {
-            font-size: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .section-title::before {
-            content: '';
-            width: 4px;
-            height: 24px;
-            background: var(--primary-green);
-            border-radius: 2px;
-        }
-
-        /* 算力卡片 */
-        .compute-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .compute-card {
+        .chart-placeholder {
+            width: 100%;
+            height: 100%;
             background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.5rem;
-            transition: all 0.3s;
-        }
-
-        .compute-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary-green);
-            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.15);
-        }
-
-        .compute-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 1rem;
-        }
-
-        .compute-type {
+            border: 1px solid var(--border);
+            border-radius: 16px;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            justify-content: center;
+            color: var(--text-secondary);
         }
 
-        .compute-icon {
-            width: 40px;
-            height: 40px;
+        /* 交易操作 */
+        .trade-actions {
+            padding: 0 16px 20px;
+        }
+
+        .trade-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .trade-tab {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .trade-tab.buy {
+            background: rgba(16,185,129,0.15);
+            color: var(--primary);
+        }
+
+        .trade-tab.sell {
+            background: rgba(239,68,68,0.15);
+            color: var(--accent-red);
+        }
+
+        .trade-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 16px;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+        }
+
+        .form-hint {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* 交易记录 */
+        .trade-history {
+            padding: 0 16px 20px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .history-type {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .history-type-icon {
+            width: 36px;
+            height: 36px;
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-size: 14px;
         }
 
-        .compute-icon.gpu {
-            background: rgba(16, 185, 129, 0.2);
-            color: var(--primary-green);
+        .history-type-icon.buy {
+            background: rgba(16,185,129,0.15);
+            color: var(--primary);
         }
 
-        .compute-icon.cpu {
-            background: rgba(59, 130, 246, 0.2);
-            color: var(--secondary-blue);
+        .history-type-icon.sell {
+            background: rgba(239,68,68,0.15);
+            color: var(--accent-red);
         }
 
-        .compute-icon.storage {
-            background: rgba(139, 92, 246, 0.2);
-            color: var(--accent-purple);
-        }
-
-        .compute-status {
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        .compute-status.active {
-            background: rgba(16, 185, 129, 0.2);
-            color: var(--primary-green);
-        }
-
-        .compute-status.busy {
-            background: rgba(245, 158, 11, 0.2);
-            color: var(--accent-orange);
-        }
-
-        .compute-specs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin: 1rem 0;
-        }
-
-        .spec-item {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 0.75rem;
-            border-radius: 8px;
-        }
-
-        .spec-label {
-            font-size: 0.8rem;
+        .history-info {
+            font-size: 13px;
             color: var(--text-secondary);
-            margin-bottom: 0.25rem;
+            margin-top: 2px;
         }
 
-        .spec-value {
+        .history-amount {
+            text-align: right;
+        }
+
+        .history-amount-value {
             font-weight: 600;
         }
 
-        .compute-price {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border-color);
+        .history-amount-value.buy {
+            color: var(--primary);
         }
 
-        .price-value {
-            font-size: 1.25rem;
+        .history-amount-value.sell {
+            color: var(--accent-red);
+        }
+
+        /* ===== 理财页面 ===== */
+        .finance-header {
+            background: linear-gradient(135deg, var(--secondary), #1d4ed8);
+            padding: 20px 16px;
+            border-radius: 0 0 24px 24px;
+            text-align: center;
+            color: white;
+        }
+
+        .finance-title {
+            font-size: 20px;
             font-weight: bold;
-            color: var(--primary-green);
+            margin-bottom: 8px;
         }
 
-        .price-unit {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
+        .finance-subtitle {
+            font-size: 14px;
+            opacity: 0.8;
         }
 
-        /* 操作按钮组 */
-        .action-buttons {
-            display: flex;
-            gap: 0.75rem;
-            margin-top: 1rem;
+        /* 理财产品 */
+        .finance-products {
+            padding: 20px 16px;
         }
 
-        .action-buttons .btn {
-            flex: 1;
-            justify-content: center;
-        }
-
-        /* 表格样式 */
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
+        .product-card {
             background: var(--bg-card);
-            border-radius: 12px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 12px;
+            position: relative;
             overflow: hidden;
         }
 
-        .data-table th,
-        .data-table td {
-            padding: 1rem;
-            text-align: left;
-            border-bottom: 1px solid var(--border-color);
+        .product-card.recommended {
+            border-color: var(--primary);
         }
 
-        .data-table th {
-            background: rgba(16, 185, 129, 0.1);
-            color: var(--primary-green);
+        .product-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 0 0 0 12px;
+            font-size: 12px;
+        }
+
+        .product-period {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .product-rate {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .product-rate-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .product-rules {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .product-rules-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+        }
+
+        /* 理财表单 */
+        .finance-form {
+            padding: 0 16px 20px;
+        }
+
+        .calculator {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .calculator-result {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-top: 1px solid var(--border);
+            margin-top: 16px;
+        }
+
+        .calculator-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .calculator-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* 我的理财订单 */
+        .my-orders {
+            padding: 0 16px 20px;
+        }
+
+        .order-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .order-period {
             font-weight: 600;
         }
 
-        .data-table tr:hover {
-            background: rgba(255, 255, 255, 0.05);
+        .order-status {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
         }
 
-        .tag {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
+        .order-status.active {
+            background: rgba(16,185,129,0.15);
+            color: var(--primary);
+        }
+
+        .order-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .order-detail-item {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .order-detail-value {
+            color: var(--text-primary);
             font-weight: 500;
         }
 
-        .tag-green {
-            background: rgba(16, 185, 129, 0.2);
-            color: var(--primary-green);
-        }
-
-        .tag-blue {
-            background: rgba(59, 130, 246, 0.2);
-            color: var(--secondary-blue);
-        }
-
-        .tag-purple {
-            background: rgba(139, 92, 246, 0.2);
-            color: var(--accent-purple);
-        }
-
-        .tag-orange {
-            background: rgba(245, 158, 11, 0.2);
-            color: var(--accent-orange);
-        }
-
-        /* 页脚 */
-        .footer {
-            background: var(--bg-card);
-            border-top: 1px solid var(--border-color);
-            padding: 2rem;
+        /* ===== 我的页面 ===== */
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            padding: 24px 16px;
+            border-radius: 0 0 24px 24px;
             text-align: center;
+            color: white;
+        }
+
+        .profile-avatar {
+            width: 72px;
+            height: 72px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .profile-address {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 4px;
+        }
+
+        .profile-id {
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        /* 资产卡片 */
+        .profile-assets {
+            padding: 20px 16px;
+        }
+
+        .asset-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+
+        .asset-card-title {
+            font-size: 14px;
             color: var(--text-secondary);
-            margin-top: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .asset-card-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .asset-card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .asset-card-item {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .asset-card-item-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .asset-card-item-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* 功能入口 */
+        .menu-list {
+            padding: 0 16px 20px;
+        }
+
+        .menu-group {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:active {
+            background: var(--bg-card-hover);
+        }
+
+        .menu-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-right: 12px;
+        }
+
+        .menu-icon.green { background: rgba(16,185,129,0.15); }
+        .menu-icon.blue { background: rgba(59,130,246,0.15); }
+        .menu-icon.orange { background: rgba(245,158,11,0.15); }
+        .menu-icon.purple { background: rgba(139,92,246,0.15); }
+        .menu-icon.red { background: rgba(239,68,68,0.15); }
+
+        .menu-text {
+            flex: 1;
+        }
+
+        .menu-title {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .menu-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .menu-arrow {
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        /* ===== 底部导航 ===== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(17,24,39,0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 16px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: color 0.3s;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 22px;
+        }
+
+        .nav-label {
+            font-size: 11px;
         }
 
         /* 响应式 */
-        @media (max-width: 768px) {
-            .navbar {
-                padding: 1rem;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .compute-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .compute-specs {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* 动画 */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-in {
-            animation: fadeIn 0.6s ease-out;
-        }
-
-        /* 连接状态指示器 */
-        .connection-status {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--primary-green);
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.5;
+        @media (min-width: 768px) {
+            body {
+                max-width: 430px;
+                margin: 0 auto;
+                border-left: 1px solid var(--border);
+                border-right: 1px solid var(--border);
             }
         }
     </style>
 </head>
 <body>
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <div class="logo">
-            <div class="logo-icon">⚡</div>
-            <span>算力契约</span>
-        </div>
-        <ul class="nav-links">
-            <li><a href="#market">算力市场</a></li>
-            <li><a href="#contracts">我的契约</a></li>
-            <li><a href="#rewards">收益</a></li>
-            <li><a href="#docs">文档</a></li>
-        </ul>
-        <div class="nav-wallet">
-            <div class="connection-status">
-                <div class="status-dot"></div>
-                <span>已连接</span>
+    <!-- ===== 首页 ===== -->
+    <div class="page active" id="page-home">
+        <div class="home-header">
+            <div class="home-top">
+                <div class="logo">
+                    <div class="logo-icon">⚡</div>
+                    <span>HashPact</span>
+                </div>
+                <button class="wallet-btn">0x7a3f...8d2e</button>
             </div>
-            <button class="btn btn-outline-green btn-sm">0x7a3f...8d2e</button>
+            <div class="asset-overview">
+                <div class="asset-label">总资产 (USDT)</div>
+                <div class="asset-value">$12,580.50</div>
+                <div class="asset-grid">
+                    <div class="asset-item">
+                        <div class="asset-item-label">可用</div>
+                        <div class="asset-item-value">$3,250</div>
+                    </div>
+                    <div class="asset-item">
+                        <div class="asset-item-label">累计收益</div>
+                        <div class="asset-item-value">$2,180</div>
+                    </div>
+                    <div class="asset-item">
+                        <div class="asset-item-label">今日收益</div>
+                        <div class="asset-item-value">$45.80</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-access">
+            <div class="section-title">快捷入口</div>
+            <div class="quick-grid">
+                <div class="quick-item" onclick="showPage('page-node')">
+                    <div class="quick-icon green">🎯</div>
+                    <div class="quick-label">激活节点</div>
+                </div>
+                <div class="quick-item" onclick="showPage('page-finance')">
+                    <div class="quick-icon blue">💰</div>
+                    <div class="quick-label">USDT理财</div>
+                </div>
+                <div class="quick-item" onclick="showPage('page-trade')">
+                    <div class="quick-icon orange">📈</div>
+                    <div class="quick-label">交易代币</div>
+                </div>
+                <div class="quick-item">
+                    <div class="quick-icon purple">👥</div>
+                    <div class="quick-label">邀请好友</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="platform-stats">
+            <div class="section-title">平台数据</div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-label">节点总数</div>
+                    <div class="stat-card-value">3,672</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-label">全网质押</div>
+                    <div class="stat-card-value">$2.4M</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-label">累计分红</div>
+                    <div class="stat-card-value">$580K</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-label">今日分红</div>
+                    <div class="stat-card-value">$12.5K</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="announcement">
+            <div class="section-title">公告</div>
+            <div class="announcement-list">
+                <div class="announcement-item">
+                    <span class="announcement-tag tag-reward">收益</span>
+                    <span class="announcement-text">今日收益已发放，请查收</span>
+                </div>
+                <div class="announcement-item">
+                    <span class="announcement-tag tag-node">节点</span>
+                    <span class="announcement-text">超级节点名额开放100个</span>
+                </div>
+                <div class="announcement-item">
+                    <span class="announcement-tag tag-event">活动</span>
+                    <span class="announcement-text">邀请好友得双倍奖励</span>
+                </div>
+                <div class="announcement-item">
+                    <span class="announcement-tag tag-system">系统</span>
+                    <span class="announcement-text">系统维护通知：今晚02:00-04:00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 节点页面 ===== -->
+    <div class="page" id="page-node">
+        <div class="node-header">
+            <div class="node-level">🌟 超级节点</div>
+            <div class="node-amount">3,000 USDT</div>
+            <div class="node-label">节点金额</div>
+            <div class="node-stats">
+                <div class="node-stat-item">
+                    <div class="node-stat-label">今日收益</div>
+                    <div class="node-stat-value">$45.80</div>
+                </div>
+                <div class="node-stat-item">
+                    <div class="node-stat-label">累计收益</div>
+                    <div class="node-stat-value">$2,180</div>
+                </div>
+                <div class="node-stat-item">
+                    <div class="node-stat-label">可领取</div>
+                    <div class="node-stat-value">$320.50</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="node-levels">
+            <div class="section-title">节点等级</div>
+            <div class="level-card">
+                <div class="level-name">有效节点</div>
+                <div class="level-price">500 USDT</div>
+                <ul class="level-benefits">
+                    <li>基础节点收益</li>
+                    <li>每日算力收益</li>
+                    <li>买卖税收益分成</li>
+                </ul>
+            </div>
+            <div class="level-card active">
+                <div class="level-badge">当前</div>
+                <div class="level-name">超级节点</div>
+                <div class="level-price">3,000 USDT</div>
+                <ul class="level-benefits">
+                    <li>更高收益权重</li>
+                    <li>团队权益奖励</li>
+                    <li>每日算力收益</li>
+                    <li>买卖税收益分成</li>
+                    <li>盈利税收益分成</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="reward-info">
+            <div class="section-title">收益说明</div>
+            <div class="reward-card">
+                <div class="reward-title">节点收益来源</div>
+                <ul class="reward-list">
+                    <li><span>买卖税收益</span><span class="reward-value">按比例分配</span></li>
+                    <li><span>盈利税收益</span><span class="reward-value">按比例分配</span></li>
+                    <li><span>每日算力收益</span><span class="reward-value">0.3% - 1%</span></li>
+                </ul>
+                <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-secondary);">
+                    <p>📌 所有收益均为 USDT</p>
+                    <p>📌 每 7 天可领取一次</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-primary">领取收益</button>
+            <button class="btn btn-orange">邀请好友</button>
+        </div>
+    </div>
+
+    <!-- ===== 交易页面 ===== -->
+    <div class="page" id="page-trade">
+        <div class="trade-header">
+            <div class="token-info">
+                <div>
+                    <div class="token-name">HPACT</div>
+                    <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">HashPact Token</div>
+                </div>
+                <div class="token-price">
+                    <div class="price-value">$0.0852</div>
+                    <div class="price-change">+5.23%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-placeholder">
+                <span>📊 K线图区域</span>
+            </div>
+        </div>
+
+        <div class="trade-actions">
+            <div class="trade-tabs">
+                <button class="trade-tab buy">买入</button>
+                <button class="trade-tab sell">卖出</button>
+            </div>
+            <div class="trade-form">
+                <div class="form-group">
+                    <label class="form-label">价格 (USDT)</label>
+                    <input type="text" class="form-input" value="0.0852" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">数量 (HPACT)</label>
+                    <input type="number" class="form-input" placeholder="请输入数量">
+                    <div class="form-hint">
+                        <span>可用: 3,250 USDT</span>
+                        <span style="color: var(--primary);">全部</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">金额 (USDT)</label>
+                    <input type="number" class="form-input" placeholder="0.00">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;">买入 HPACT</button>
+            </div>
+        </div>
+
+        <div class="trade-history">
+            <div class="section-title">交易记录</div>
+            <div class="history-item">
+                <div class="history-type">
+                    <div class="history-type-icon buy">买</div>
+                    <div>
+                        <div style="font-weight: 500;">买入 HPACT</div>
+                        <div class="history-info">2024-01-15 14:30</div>
+                    </div>
+                </div>
+                <div class="history-amount">
+                    <div class="history-amount-value buy">+1,000</div>
+                    <div class="history-info">$85.20</div>
+                </div>
+            </div>
+            <div class="history-item">
+                <div class="history-type">
+                    <div class="history-type-icon sell">卖</div>
+                    <div>
+                        <div style="font-weight: 500;">卖出 HPACT</div>
+                        <div class="history-info">2024-01-14 09:15</div>
+                    </div>
+                </div>
+                <div class="history-amount">
+                    <div class="history-amount-value sell">-500</div>
+                    <div class="history-info">$42.60</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 理财页面 ===== -->
+    <div class="page" id="page-finance">
+        <div class="finance-header">
+            <div class="finance-title">USDT 理财</div>
+            <div class="finance-subtitle">安全稳健，收益可观</div>
+        </div>
+
+        <div class="finance-products">
+            <div class="section-title">理财产品</div>
+            <div class="product-card">
+                <div class="product-period">90 天周期</div>
+                <div class="product-rate">8%</div>
+                <div class="product-rate-label">月化收益</div>
+                <div class="product-rules">
+                    <div class="product-rules-item">
+                        <span>质押资产</span>
+                        <span>USDT</span>
+                    </div>
+                    <div class="product-rules-item">
+                        <span>收益资产</span>
+                        <span>USDT</span>
+                    </div>
+                    <div class="product-rules-item">
+                        <span>本金释放</span>
+                        <span>到期释放</span>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card recommended">
+                <div class="product-tag">推荐</div>
+                <div class="product-period">180 天周期</div>
+                <div class="product-rate">10%</div>
+                <div class="product-rate-label">月化收益</div>
+                <div class="product-rules">
+                    <div class="product-rules-item">
+                        <span>质押资产</span>
+                        <span>USDT</span>
+                    </div>
+                    <div class="product-rules-item">
+                        <span>收益资产</span>
+                        <span>USDT</span>
+                    </div>
+                    <div class="product-rules-item">
+                        <span>本金释放</span>
+                        <span>到期释放</span>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-period">360 天周期</div>
+                <div class="product-rate">12%</div>
+                <div class="product-rate-label">月化收益</div>
+                <div class="product-rules">
+                    <div class="product-rules-item">
+                        <span>质押资产</span>
+                        <span>USDT</span>
+                    </div>
+                    <div class="product-rules-item">
+                        <span>收益资产</span>
+                        <span>USDT</span>
+                    </div>
+                    <div class="product-rules-item">
+                        <span>本金释放</span>
+                        <span>到期释放</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="finance-form">
+            <div class="section-title">质押计算</div>
+            <div class="calculator">
+                <div class="form-group">
+                    <label class="form-label">选择周期</label>
+                    <select class="form-input">
+                        <option>90 天 - 月化 8%</option>
+                        <option>180 天 - 月化 10%</option>
+                        <option>360 天 - 月化 12%</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">质押金额 (USDT)</label>
+                    <input type="number" class="form-input" placeholder="请输入金额">
+                    <div class="form-hint">
+                        <span>可用: 3,250 USDT</span>
+                        <span style="color: var(--primary);">全部</span>
+                    </div>
+                </div>
+                <div class="calculator-result">
+                    <span class="calculator-label">预计总收益</span>
+                    <span class="calculator-value">$0.00</span>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 16px;">确认质押</button>
+            </div>
+        </div>
+
+        <div class="my-orders">
+            <div class="section-title">我的理财</div>
+            <div class="order-card">
+                <div class="order-header">
+                    <span class="order-period">180 天理财</span>
+                    <span class="order-status active">进行中</span>
+                </div>
+                <div class="order-details">
+                    <div class="order-detail-item">
+                        <span>质押金额</span>
+                        <span class="order-detail-value">5,000 USDT</span>
+                    </div>
+                    <div class="order-detail-item">
+                        <span>月化收益</span>
+                        <span class="order-detail-value">10%</span>
+                    </div>
+                    <div class="order-detail-item">
+                        <span>已收益</span>
+                        <span class="order-detail-value">$250</span>
+                    </div>
+                    <div class="order-detail-item">
+                        <span>剩余天数</span>
+                        <span class="order-detail-value">120 天</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 我的页面 ===== -->
+    <div class="page" id="page-profile">
+        <div class="profile-header">
+            <div class="profile-avatar">👤</div>
+            <div class="profile-address">0x7a3f...8d2e</div>
+            <div class="profile-id">ID: 10086</div>
+        </div>
+
+        <div class="profile-assets">
+            <div class="asset-card">
+                <div class="asset-card-title">总资产</div>
+                <div class="asset-card-value">$12,580.50</div>
+                <div class="asset-card-grid">
+                    <div class="asset-card-item">
+                        <div class="asset-card-item-label">USDT 余额</div>
+                        <div class="asset-card-item-value">$3,250</div>
+                    </div>
+                    <div class="asset-card-item">
+                        <div class="asset-card-item-label">节点资产</div>
+                        <div class="asset-card-item-value">$3,000</div>
+                    </div>
+                    <div class="asset-card-item">
+                        <div class="asset-card-item-label">理财资产</div>
+                        <div class="asset-card-item-value">$5,000</div>
+                    </div>
+                    <div class="asset-card-item">
+                        <div class="asset-card-item-label">可领取收益</div>
+                        <div class="asset-card-item-value" style="color: var(--primary);">$320.50</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-list">
+            <div class="menu-group">
+                <div class="menu-item">
+                    <div class="menu-icon green">📊</div>
+                    <div class="menu-text">
+                        <div class="menu-title">收益明细</div>
+                        <div class="menu-desc">查看所有收益记录</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon blue">💳</div>
+                    <div class="menu-text">
+                        <div class="menu-title">资金记录</div>
+                        <div class="menu-desc">充值、提现、交易记录</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+            </div>
+
+            <div class="menu-group">
+                <div class="menu-item">
+                    <div class="menu-icon orange">🎁</div>
+                    <div class="menu-text">
+                        <div class="menu-title">邀请中心</div>
+                        <div class="menu-desc">邀请好友获得奖励</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon purple">👥</div>
+                    <div class="menu-text">
+                        <div class="menu-title">团队数据</div>
+                        <div class="menu-desc">查看团队业绩</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+            </div>
+
+            <div class="menu-group">
+                <div class="menu-item">
+                    <div class="menu-icon green">💰</div>
+                    <div class="menu-text">
+                        <div class="menu-title">充值提现</div>
+                        <div class="menu-desc">USDT 充值与提现</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon blue">🔒</div>
+                    <div class="menu-text">
+                        <div class="menu-title">安全设置</div>
+                        <div class="menu-desc">密码、谷歌验证</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+            </div>
+
+            <div class="menu-group">
+                <div class="menu-item">
+                    <div class="menu-icon orange">❓</div>
+                    <div class="menu-text">
+                        <div class="menu-title">帮助中心</div>
+                        <div class="menu-desc">常见问题与教程</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon blue">💬</div>
+                    <div class="menu-text">
+                        <div class="menu-title">联系客服</div>
+                        <div class="menu-desc">7x24 在线支持</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 底部导航 ===== -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="showPage('page-home')">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-label">首页</div>
+        </div>
+        <div class="nav-item" onclick="showPage('page-node')">
+            <div class="nav-icon">🎯</div>
+            <div class="nav-label">节点</div>
+        </div>
+        <div class="nav-item" onclick="showPage('page-trade')">
+            <div class="nav-icon">📈</div>
+            <div class="nav-label">交易</div>
+        </div>
+        <div class="nav-item" onclick="showPage('page-finance')">
+            <div class="nav-icon">💰</div>
+            <div class="nav-label">理财</div>
+        </div>
+        <div class="nav-item" onclick="showPage('page-profile')">
+            <div class="nav-icon">👤</div>
+            <div class="nav-label">我的</div>
         </div>
     </nav>
 
-    <!-- 主内容 -->
-    <main class="main-content">
-        <!-- Hero区域 -->
-        <section class="hero animate-in">
-            <h1>去中心化算力交易平台</h1>
-            <p>安全、透明、高效的算力租赁与交易服务。通过智能合约保障双方权益，让算力流动起来。</p>
-            <div class="hero-buttons">
-                <button class="btn btn-primary btn-lg">浏览算力市场</button>
-                <button class="btn btn-blue btn-lg">发布算力</button>
-                <button class="btn btn-outline-green btn-lg">了解详情</button>
-            </div>
-        </section>
-
-        <!-- 统计数据 -->
-        <section class="stats-grid">
-            <div class="stat-card animate-in">
-                <div class="stat-label">总算力供应</div>
-                <div class="stat-value">12.5 PFLOPS</div>
-                <div class="stat-change positive">↑ 23.5% 较上月</div>
-            </div>
-            <div class="stat-card animate-in">
-                <div class="stat-label">活跃契约</div>
-                <div class="stat-value">1,248</div>
-                <div class="stat-change positive">↑ 156 本周新增</div>
-            </div>
-            <div class="stat-card animate-in">
-                <div class="stat-label">平台总收益</div>
-                <div class="stat-value">$2.4M</div>
-                <div class="stat-change positive">↑ 18.2% 较上月</div>
-            </div>
-            <div class="stat-card animate-in">
-                <div class="stat-label">在线节点</div>
-                <div class="stat-value">3,672</div>
-                <div class="stat-change positive">↑ 89 今日新增</div>
-            </div>
-        </section>
-
-        <!-- 算力市场 -->
-        <section class="section" id="market">
-            <div class="section-header">
-                <h2 class="section-title">算力市场</h2>
-                <div>
-                    <button class="btn btn-secondary btn-sm">筛选</button>
-                    <button class="btn btn-primary btn-sm">刷新</button>
-                </div>
-            </div>
-
-            <div class="compute-grid">
-                <!-- GPU算力卡片 -->
-                <div class="compute-card animate-in">
-                    <div class="compute-header">
-                        <div class="compute-type">
-                            <div class="compute-icon gpu">🎮</div>
-                            <div>
-                                <div style="font-weight: 600;">NVIDIA A100</div>
-                                <div style="font-size: 0.85rem; color: var(--text-secondary);">GPU算力</div>
-                            </div>
-                        </div>
-                        <span class="compute-status active">可用</span>
-                    </div>
-                    <div class="compute-specs">
-                        <div class="spec-item">
-                            <div class="spec-label">显存</div>
-                            <div class="spec-value">80 GB</div>
-                        </div>
-                        <div class="spec-item">
-                            <div class="spec-label">CUDA核心</div>
-                            <div class="spec-value">6,912</div>
-                        </div>
-                        <div class="spec-item">
-                            <div class="spec-label">算力</div>
-                            <div class="spec-value">19.5 TFLOPS</div>
-                        </div>
-                        <div class="spec-item">
-                            <div class="spec-label">位置</div>
-                            <div class="spec-value">新加坡</div>
-                        </div>
-                    </div>
-                    <div class="compute-price">
-                        <div>
-                            <span class="price-value">$2.5</span>
-                            <span class="price-unit">/小时</span>
-                        </div>
-                        <span class="tag tag-green">AI训练</span>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="btn btn-primary">立即租用</button>
-                        <button class="btn btn-secondary">查看详情</button>
-                    </div>
-                </div>
-
-                <!-- CPU算力卡片 -->
-                <div class="compute-card animate-in">
-                    <div class="compute-header">
-                        <div class="compute-type">
-                            <div class="compute-icon cpu">💻</div>
-                            <div>
-                                <div style="font-weight: 600;">AMD EPYC 9654</div>
-                                <div style="font-size: 0.85rem; color: var(--text-secondary);">CPU算力</div>
-                            </div>
-                        </div>
-                        <span class="compute-status active">可用</span>
-                    </div>
-                    <div class="compute-specs">
-                        <div class="spec-item">
-                            <div class="spec-label">核心数</div>
-                            <div class="spec-value">96核</div>
-                        </div>
-                        <div class="spec-item">
-                            <div class="spec-label">线程数</div>
-                            <div class="spec-value">192</div>
-                        </div>
-                        <div class="spec-item">
-                            <div class="spec-label">主频</div>
-                            <div class="spec-value">2.4 GHz</div>
-                        </div>
-                        <div class="spec-item">
-                            <div class="spec-label">位置</div>
-                            <div class="spec-value">法兰克福</div>
-                        </div>
-                    </div>
-                    <div class="compute-price">
-                        <div>
-                            <span class="price-value">$1.8</span>
-                            <span class="price-unit">/小时</span>
-                        </div>
-                        <span class="tag tag-blue">科学计算</span>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="btn btn-blue">立即租用</button>
-                        <button class="btn btn-secondary">查看详情</button>
-                    </div>
-                </div>
-
-                <!-- 存储算力卡片 -->
-                <div class="compute-card animate-in">
-                    <div class="compute-header">
-                        <div class="compute-type">
-                            <div class="compute-icon storage">💾</div>
-                            <div>
-                                <div style="font-weight: 600;">分布式存储</div>
-                                <div style="font-size: 0.85rem; color: var(--text-secondary);">存储算力</div>
-                            </div>
-                        </div>
-                        <span class="compute-status busy">繁忙</span>
-                    </div>
-                    <div class="compute-specs">
-                        <div class="spec-item">
-                            <div class="spec-label">总容量</div>
-                            <div class="spec-value">10 PB</div>
-                        </div>
-                        <div class="spec-item">
-                            <div class="spec-label">可用容量</div>
-                            <div class="spec-value">3.2 PB</div>
-                        </div>
-                        <div class="spec-item">
-                            <div class="spec-label">IOPS</div>
-                            <div class="spec-value">500K</div>
-                        </div>
-                        <div class="spec-item">
-                            <div class="spec-label">位置</div>
-                            <div class="spec-value">东京</div>
-                        </div>
-                    </div>
-                    <div class="compute-price">
-                        <div>
-                            <span class="price-value">$0.05</span>
-                            <span class="price-unit">/GB/月</span>
-                        </div>
-                        <span class="tag tag-purple">数据存储</span>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="btn btn-purple">立即租用</button>
-                        <button class="btn btn-secondary">查看详情</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 我的契约 -->
-        <section class="section" id="contracts">
-            <div class="section-header">
-                <h2 class="section-title">我的契约</h2>
-                <button class="btn btn-primary btn-sm">+ 新建契约</button>
-            </div>
-
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>契约ID</th>
-                        <th>类型</th>
-                        <th>算力</th>
-                        <th>状态</th>
-                        <th>开始时间</th>
-                        <th>剩余时间</th>
-                        <th>操作</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>#CON-2024-001</td>
-                        <td><span class="tag tag-green">GPU租赁</span></td>
-                        <td>NVIDIA A100 x2</td>
-                        <td><span style="color: var(--primary-green);">● 运行中</span></td>
-                        <td>2024-01-15</td>
-                        <td>23天 14小时</td>
-                        <td>
-                            <button class="btn btn-sm btn-primary">管理</button>
-                            <button class="btn btn-sm btn-red">终止</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>#CON-2024-002</td>
-                        <td><span class="tag tag-blue">CPU租赁</span></td>
-                        <td>AMD EPYC x4</td>
-                        <td><span style="color: var(--accent-orange);">● 待启动</span></td>
-                        <td>2024-01-20</td>
-                        <td>30天 0小时</td>
-                        <td>
-                            <button class="btn btn-sm btn-primary">启动</button>
-                            <button class="btn btn-sm btn-red">取消</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>#CON-2024-003</td>
-                        <td><span class="tag tag-purple">存储租赁</span></td>
-                        <td>分布式存储 5TB</td>
-                        <td><span style="color: var(--text-secondary);">● 已到期</span></td>
-                        <td>2023-12-01</td>
-                        <td>已结束</td>
-                        <td>
-                            <button class="btn btn-sm btn-secondary">查看</button>
-                            <button class="btn btn-sm btn-orange">续费</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <!-- 操作按钮展示 -->
-        <section class="section">
-            <div class="section-header">
-                <h2 class="section-title">操作按钮</h2>
-            </div>
-            <div style="display: flex; gap: 1rem; flex-wrap: wrap; padding: 1.5rem; background: var(--bg-card); border-radius: 12px;">
-                <button class="btn btn-primary">主要操作</button>
-                <button class="btn btn-secondary">次要操作</button>
-                <button class="btn btn-blue">蓝色按钮</button>
-                <button class="btn btn-purple">紫色按钮</button>
-                <button class="btn btn-orange">橙色按钮</button>
-                <button class="btn btn-red">红色按钮</button>
-                <button class="btn btn-outline-green">边框按钮</button>
-            </div>
-        </section>
-    </main>
-
-    <!-- 页脚 -->
-    <footer class="footer">
-        <p>算力契约 © 2024 - 去中心化算力交易平台</p>
-        <p style="margin-top: 0.5rem; font-size: 0.85rem;">通过智能合约保障您的权益</p>
-    </footer>
-
     <script>
-        // 简单的交互效果
-        document.querySelectorAll('.compute-card').forEach(card => {
-            card.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateY(-4px)';
+        function showPage(pageId) {
+            // 隐藏所有页面
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
             });
-            card.addEventListener('mouseleave', function() {
-                this.style.transform = 'translateY(0)';
+            // 显示目标页面
+            document.getElementById(pageId).classList.add('active');
+            // 更新导航状态
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
             });
-        });
-
-        // 按钮点击效果
-        document.querySelectorAll('.btn').forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                // 创建涟漪效果
-                const ripple = document.createElement('span');
-                ripple.style.cssText = `
-                    position: absolute;
-                    background: rgba(255,255,255,0.3);
-                    border-radius: 50%;
-                    transform: scale(0);
-                    animation: ripple 0.6s linear;
-                    pointer-events: none;
-                `;
-                
-                const rect = this.getBoundingClientRect();
-                const size = Math.max(rect.width, rect.height);
-                ripple.style.width = ripple.style.height = size + 'px';
-                ripple.style.left = e.clientX - rect.left - size/2 + 'px';
-                ripple.style.top = e.clientY - rect.top - size/2 + 'px';
-                
-                this.style.position = 'relative';
-                this.style.overflow = 'hidden';
-                this.appendChild(ripple);
-                
-                setTimeout(() => ripple.remove(), 600);
-            });
-        });
-
-        // 添加涟漪动画
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes ripple {
-                to {
-                    transform: scale(4);
-                    opacity: 0;
-                }
+            // 找到对应的导航项并激活
+            const navItems = document.querySelectorAll('.nav-item');
+            const pageMap = {
+                'page-home': 0,
+                'page-node': 1,
+                'page-trade': 2,
+                'page-finance': 3,
+                'page-profile': 4
+            };
+            if (pageMap[pageId] !== undefined) {
+                navItems[pageMap[pageId]].classList.add('active');
             }
-        `;
-        document.head.appendChild(style);
+            // 滚动到顶部
+            window.scrollTo(0, 0);
+        }
+
+        // 模拟收益计算
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.placeholder === '请输入金额') {
+                    const amount = parseFloat(this.value) || 0;
+                    const rate = 0.1; // 10% 月化
+                    const profit = amount * rate;
+                    const resultEl = this.closest('.calculator')?.querySelector('.calculator-value');
+                    if (resultEl) {
+                        resultEl.textContent = '$' + profit.toFixed(2);
+                    }
+                }
+            });
+        });
     </script>
 </body>
 </html>
