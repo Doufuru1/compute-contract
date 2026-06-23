@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>HashPact - 算力契约</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vant@4/lib/index.css" />
     <style>
         * {
             margin: 0;
@@ -20,16 +21,20 @@
             --accent-orange: #f59e0b;
             --accent-red: #ef4444;
             --accent-purple: #8b5cf6;
-            --bg: #0a0f1c;
-            --bg-card: #111827;
-            --bg-card-hover: #1f2937;
-            --text-primary: #f9fafb;
-            --text-secondary: #9ca3af;
+            --bg: #000000;
+            --bg-card: #0f1128;
+            --bg-card-hover: #1a1d3a;
+            --text-primary: #ffffff;
+            --text-secondary: #8b92a8;
             --border: #1f2937;
+            --gradient-primary: linear-gradient(135deg, #8765f1, #5b2dee);
+            --gradient-green: linear-gradient(135deg, #10b981, #059669);
+            --gradient-blue: linear-gradient(135deg, #3b82f6, #2563eb);
+            --gradient-orange: linear-gradient(135deg, #f59e0b, #d97706);
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             background: var(--bg);
             color: var(--text-primary);
             min-height: 100vh;
@@ -55,9 +60,22 @@
 
         /* ===== 首页 ===== */
         .home-header {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            background: linear-gradient(135deg, #0f1128, #1a1d3a);
             padding: 20px 16px;
             border-radius: 0 0 24px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.5), rgba(0, 85, 255, 0.22319) 38.72%, rgba(0, 85, 255, 0.0001) 100%);
+            pointer-events: none;
         }
 
         .home-top {
@@ -65,6 +83,8 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
         }
 
         .logo {
@@ -78,7 +98,7 @@
         .logo-icon {
             width: 36px;
             height: 36px;
-            background: rgba(255,255,255,0.2);
+            background: var(--gradient-green);
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -87,18 +107,21 @@
         }
 
         .wallet-btn {
-            background: rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.1);
             border: 1px solid rgba(255,255,255,0.2);
             color: white;
             padding: 8px 16px;
             border-radius: 20px;
             font-size: 13px;
             cursor: pointer;
+            backdrop-filter: blur(10px);
         }
 
         .asset-overview {
             text-align: center;
             color: white;
+            position: relative;
+            z-index: 1;
         }
 
         .asset-label {
@@ -111,6 +134,10 @@
             font-size: 36px;
             font-weight: bold;
             margin-bottom: 20px;
+            background: linear-gradient(90deg, #fff, #89a2f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .asset-grid {
@@ -120,10 +147,11 @@
         }
 
         .asset-item {
-            background: rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
             border-radius: 12px;
             padding: 12px;
             text-align: center;
+            backdrop-filter: blur(10px);
         }
 
         .asset-item-label {
@@ -171,6 +199,11 @@
             align-items: center;
             gap: 8px;
             cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .quick-item:active {
+            transform: scale(0.95);
         }
 
         .quick-icon {
@@ -186,14 +219,22 @@
             transition: all 0.3s;
         }
 
-        .quick-item:active .quick-icon {
-            transform: scale(0.95);
+        .quick-icon.green { 
+            background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(5,150,105,0.2));
+            border-color: rgba(16,185,129,0.3);
         }
-
-        .quick-icon.green { background: rgba(16,185,129,0.15); }
-        .quick-icon.blue { background: rgba(59,130,246,0.15); }
-        .quick-icon.orange { background: rgba(245,158,11,0.15); }
-        .quick-icon.purple { background: rgba(139,92,246,0.15); }
+        .quick-icon.blue { 
+            background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(37,99,235,0.2));
+            border-color: rgba(59,130,246,0.3);
+        }
+        .quick-icon.orange { 
+            background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(217,119,6,0.2));
+            border-color: rgba(245,158,11,0.3);
+        }
+        .quick-icon.purple { 
+            background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(124,58,237,0.2));
+            border-color: rgba(139,92,246,0.3);
+        }
 
         .quick-label {
             font-size: 12px;
@@ -216,18 +257,35 @@
             border: 1px solid var(--border);
             border-radius: 16px;
             padding: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.3), transparent 38.72%);
+            pointer-events: none;
         }
 
         .stat-card-label {
             font-size: 12px;
             color: var(--text-secondary);
             margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
         }
 
         .stat-card-value {
             font-size: 20px;
             font-weight: bold;
             color: var(--primary);
+            position: relative;
+            z-index: 1;
         }
 
         /* 公告 */
@@ -240,6 +298,18 @@
             border: 1px solid var(--border);
             border-radius: 16px;
             overflow: hidden;
+            position: relative;
+        }
+
+        .announcement-list::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.2), transparent 38.72%);
+            pointer-events: none;
         }
 
         .announcement-item {
@@ -249,6 +319,8 @@
             align-items: center;
             gap: 12px;
             cursor: pointer;
+            position: relative;
+            z-index: 1;
         }
 
         .announcement-item:last-child {
@@ -266,7 +338,7 @@
         .tag-reward { background: rgba(16,185,129,0.15); color: var(--primary); }
         .tag-node { background: rgba(59,130,246,0.15); color: var(--secondary); }
         .tag-event { background: rgba(245,158,11,0.15); color: var(--accent-orange); }
-        .tag-system { background: rgba(156,163,175,0.15); color: var(--text-secondary); }
+        .tag-system { background: rgba(139,92,246,0.15); color: var(--accent-purple); }
 
         .announcement-text {
             flex: 1;
@@ -278,31 +350,55 @@
 
         /* ===== 节点页面 ===== */
         .node-header {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            background: linear-gradient(135deg, #0f1128, #1a1d3a);
             padding: 20px 16px;
             border-radius: 0 0 24px 24px;
             text-align: center;
             color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .node-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.5), rgba(0, 85, 255, 0.22319) 38.72%, rgba(0, 85, 255, 0.0001) 100%);
+            pointer-events: none;
         }
 
         .node-level {
             display: inline-block;
-            background: rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
             padding: 6px 16px;
             border-radius: 20px;
             font-size: 14px;
             margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
         }
 
         .node-amount {
             font-size: 32px;
             font-weight: bold;
             margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(90deg, #fff, #89a2f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .node-label {
             font-size: 14px;
             opacity: 0.8;
+            position: relative;
+            z-index: 1;
         }
 
         .node-stats {
@@ -310,12 +406,15 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 12px;
             margin-top: 20px;
+            position: relative;
+            z-index: 1;
         }
 
         .node-stat-item {
-            background: rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
             border-radius: 12px;
             padding: 12px;
+            backdrop-filter: blur(10px);
         }
 
         .node-stat-label {
@@ -349,21 +448,35 @@
             background: linear-gradient(135deg, rgba(16,185,129,0.1), var(--bg-card));
         }
 
+        .level-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.2), transparent 38.72%);
+            pointer-events: none;
+        }
+
         .level-badge {
             position: absolute;
             top: 0;
             right: 0;
-            background: var(--primary);
+            background: var(--gradient-green);
             color: white;
             padding: 4px 12px;
             border-radius: 0 0 0 12px;
             font-size: 12px;
+            z-index: 1;
         }
 
         .level-name {
             font-size: 18px;
             font-weight: 600;
             margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
         }
 
         .level-price {
@@ -371,10 +484,14 @@
             font-weight: bold;
             color: var(--primary);
             margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
         }
 
         .level-benefits {
             list-style: none;
+            position: relative;
+            z-index: 1;
         }
 
         .level-benefits li {
@@ -402,16 +519,33 @@
             border: 1px solid var(--border);
             border-radius: 16px;
             padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reward-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.2), transparent 38.72%);
+            pointer-events: none;
         }
 
         .reward-title {
             font-size: 16px;
             font-weight: 600;
             margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
         }
 
         .reward-list {
             list-style: none;
+            position: relative;
+            z-index: 1;
         }
 
         .reward-list li {
@@ -441,13 +575,15 @@
         .btn {
             flex: 1;
             padding: 14px;
-            border-radius: 12px;
+            border-radius: 24px;
             border: none;
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
             text-align: center;
+            position: relative;
+            overflow: hidden;
         }
 
         .btn:active {
@@ -455,24 +591,27 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            background: var(--gradient-green);
             color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
         }
 
         .btn-secondary {
-            background: var(--bg-card-hover);
+            background: rgba(255,255,255,0.05);
             color: var(--text-primary);
             border: 1px solid var(--border);
         }
 
         .btn-orange {
-            background: linear-gradient(135deg, var(--accent-orange), #d97706);
+            background: var(--gradient-orange);
             color: white;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
         }
 
         .btn-blue {
-            background: linear-gradient(135deg, var(--secondary), #2563eb);
+            background: var(--gradient-blue);
             color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
         }
 
         /* ===== 交易页面 ===== */
@@ -480,12 +619,27 @@
             background: var(--bg-card);
             padding: 20px 16px;
             border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trade-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.2), transparent 38.72%);
+            pointer-events: none;
         }
 
         .token-info {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: relative;
+            z-index: 1;
         }
 
         .token-name {
@@ -528,6 +682,19 @@
             align-items: center;
             justify-content: center;
             color: var(--text-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-placeholder::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.2), transparent 38.72%);
+            pointer-events: none;
         }
 
         /* 交易操作 */
@@ -544,12 +711,13 @@
         .trade-tab {
             flex: 1;
             padding: 12px;
-            border-radius: 12px;
+            border-radius: 24px;
             border: none;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
             text-align: center;
+            transition: all 0.3s;
         }
 
         .trade-tab.buy {
@@ -567,10 +735,25 @@
             border: 1px solid var(--border);
             border-radius: 16px;
             padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trade-form::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.2), transparent 38.72%);
+            pointer-events: none;
         }
 
         .form-group {
             margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
         }
 
         .form-label {
@@ -583,16 +766,18 @@
         .form-input {
             width: 100%;
             padding: 14px;
-            background: var(--bg);
+            background: rgba(255,255,255,0.05);
             border: 1px solid var(--border);
             border-radius: 12px;
             color: var(--text-primary);
             font-size: 16px;
             outline: none;
+            transition: all 0.3s;
         }
 
         .form-input:focus {
             border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
         }
 
         .form-hint {
@@ -666,22 +851,39 @@
 
         /* ===== 理财页面 ===== */
         .finance-header {
-            background: linear-gradient(135deg, var(--secondary), #1d4ed8);
+            background: linear-gradient(135deg, #0f1128, #1a1d3a);
             padding: 20px 16px;
             border-radius: 0 0 24px 24px;
             text-align: center;
             color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .finance-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.5), rgba(0, 85, 255, 0.22319) 38.72%, rgba(0, 85, 255, 0.0001) 100%);
+            pointer-events: none;
         }
 
         .finance-title {
             font-size: 20px;
             font-weight: bold;
             margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
         }
 
         .finance-subtitle {
             font-size: 14px;
             opacity: 0.8;
+            position: relative;
+            z-index: 1;
         }
 
         /* 理财产品 */
@@ -703,21 +905,35 @@
             border-color: var(--primary);
         }
 
+        .product-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.2), transparent 38.72%);
+            pointer-events: none;
+        }
+
         .product-tag {
             position: absolute;
             top: 0;
             right: 0;
-            background: var(--primary);
+            background: var(--gradient-green);
             color: white;
             padding: 4px 12px;
             border-radius: 0 0 0 12px;
             font-size: 12px;
+            z-index: 1;
         }
 
         .product-period {
             font-size: 14px;
             color: var(--text-secondary);
             margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
         }
 
         .product-rate {
@@ -725,12 +941,16 @@
             font-weight: bold;
             color: var(--primary);
             margin-bottom: 4px;
+            position: relative;
+            z-index: 1;
         }
 
         .product-rate-label {
             font-size: 12px;
             color: var(--text-secondary);
             margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
         }
 
         .product-rules {
@@ -739,6 +959,8 @@
             padding: 12px;
             font-size: 13px;
             color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
         }
 
         .product-rules-item {
@@ -757,7 +979,19 @@
             border: 1px solid var(--border);
             border-radius: 16px;
             padding: 20px;
-            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculator::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.2), transparent 38.72%);
+            pointer-events: none;
         }
 
         .calculator-result {
@@ -767,6 +1001,8 @@
             padding: 16px 0;
             border-top: 1px solid var(--border);
             margin-top: 16px;
+            position: relative;
+            z-index: 1;
         }
 
         .calculator-label {
@@ -791,6 +1027,19 @@
             border-radius: 16px;
             padding: 16px;
             margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .order-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.2), transparent 38.72%);
+            pointer-events: none;
         }
 
         .order-header {
@@ -798,6 +1047,8 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
         }
 
         .order-period {
@@ -821,6 +1072,8 @@
             gap: 8px;
             font-size: 13px;
             color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
         }
 
         .order-detail-item {
@@ -835,34 +1088,54 @@
 
         /* ===== 我的页面 ===== */
         .profile-header {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            background: linear-gradient(135deg, #0f1128, #1a1d3a);
             padding: 24px 16px;
             border-radius: 0 0 24px 24px;
             text-align: center;
             color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.5), rgba(0, 85, 255, 0.22319) 38.72%, rgba(0, 85, 255, 0.0001) 100%);
+            pointer-events: none;
         }
 
         .profile-avatar {
             width: 72px;
             height: 72px;
-            background: rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
             border-radius: 50%;
             margin: 0 auto 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 32px;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
         }
 
         .profile-address {
             font-size: 14px;
             opacity: 0.8;
             margin-bottom: 4px;
+            position: relative;
+            z-index: 1;
         }
 
         .profile-id {
             font-size: 12px;
             opacity: 0.6;
+            position: relative;
+            z-index: 1;
         }
 
         /* 资产卡片 */
@@ -876,18 +1149,35 @@
             border-radius: 16px;
             padding: 20px;
             margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .asset-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.2), transparent 38.72%);
+            pointer-events: none;
         }
 
         .asset-card-title {
             font-size: 14px;
             color: var(--text-secondary);
             margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
         }
 
         .asset-card-value {
             font-size: 28px;
             font-weight: bold;
             color: var(--primary);
+            position: relative;
+            z-index: 1;
         }
 
         .asset-card-grid {
@@ -895,6 +1185,8 @@
             grid-template-columns: repeat(2, 1fr);
             gap: 12px;
             margin-top: 16px;
+            position: relative;
+            z-index: 1;
         }
 
         .asset-card-item {
@@ -925,6 +1217,18 @@
             border-radius: 16px;
             margin-bottom: 12px;
             overflow: hidden;
+            position: relative;
+        }
+
+        .menu-group::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(163.29% 21.8% at 4% -2.14%, rgba(0, 85, 255, 0.2), transparent 38.72%);
+            pointer-events: none;
         }
 
         .menu-item {
@@ -934,6 +1238,8 @@
             border-bottom: 1px solid var(--border);
             cursor: pointer;
             transition: background 0.2s;
+            position: relative;
+            z-index: 1;
         }
 
         .menu-item:last-child {
@@ -987,7 +1293,7 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(17,24,39,0.95);
+            background: rgba(15, 17, 40, 0.95);
             backdrop-filter: blur(10px);
             border-top: 1px solid var(--border);
             display: flex;
@@ -1027,6 +1333,27 @@
                 border-left: 1px solid var(--border);
                 border-right: 1px solid var(--border);
             }
+        }
+
+        /* Vant 样式覆盖 */
+        .van-button--primary {
+            background: var(--gradient-green) !important;
+            border: none !important;
+            border-radius: 24px !important;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4) !important;
+        }
+
+        .van-dialog {
+            background: var(--bg-card) !important;
+            border: 1px solid var(--border) !important;
+        }
+
+        .van-dialog__header {
+            color: var(--text-primary) !important;
+        }
+
+        .van-dialog__message {
+            color: var(--text-secondary) !important;
         }
     </style>
 </head>
@@ -1184,7 +1511,7 @@
                     <li><span>盈利税收益</span><span class="reward-value">按比例分配</span></li>
                     <li><span>每日算力收益</span><span class="reward-value">0.3% - 1%</span></li>
                 </ul>
-                <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-secondary);">
+                <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-secondary); position: relative; z-index: 1;">
                     <p>📌 所有收益均为 USDT</p>
                     <p>📌 每 7 天可领取一次</p>
                 </div>
@@ -1536,6 +1863,7 @@
         </div>
     </nav>
 
+    <script src="https://cdn.jsdelivr.net/npm/vant@4/lib/vant.min.js"></script>
     <script>
         function showPage(pageId) {
             // 隐藏所有页面
@@ -1578,6 +1906,12 @@
                 }
             });
         });
+
+        // Vant 组件初始化
+        if (typeof vant !== 'undefined') {
+            // 可以使用 vant 的组件
+            console.log('Vant loaded');
+        }
     </script>
 </body>
 </html>
